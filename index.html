@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sex Hormone Production Protocol</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a0a1a;
+            color: #ffb3d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        #app-container {
+            background: #2d0d2d;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+        h1 { color: #ff1493; font-size: 1.5rem; }
+        .step-text { font-size: 1.2rem; margin: 20px 0; min-height: 100px; line-height: 1.5; }
+        button {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+        button:hover { background: #ff69b4; transform: scale(1.05); }
+        .progress { font-size: 0.8rem; color: #888; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <h1>Hormone Production Guide</h1>
+    <div id="display-area">
+        <p class="step-text" id="step-description">Welcome to the journey of hormonal exhilaration and refill.</p>
+        <button onclick="nextStep()" id="action-btn">Start Producing Sex Hormones</button>
+    </div>
+    <div class="progress" id="progress-text">Step 0 of 7</div>
+</div>
+
+<script>
+    const steps = [
+        {
+            text: "Focus your concentration. A man must look at the vagina, breasts, and nipples in a triangle that rotates clockwise, then anti-clockwise.",
+            btn: "Next: Visual Concentration",
+            source: "[cite: 16, 17]"
+        },
+        {
+            text: "A woman must look at the penis, chest, and both nipples in a triangle, first clockwise then anti-clockwise.",
+            btn: "Next: Initiate Physical Stimulation",
+            source: "[cite: 18]"
+        },
+        {
+            text: "Initiate 'Emptying'. Thrust and thump while using hands mainly to squeeze breasts and buttocks to reach a hard climax.",
+            btn: "Next: Reach Empty State",
+            source: ""
+        },
+        {
+            text: "Experience the electrifying release. Feel fully emptied and utterly exhilarated as the crescendo of sensation culminates.",
+            btn: "Next: Begin Refilling",
+            source: "[cite: 10]"
+        },
+        {
+            text: "Initiate Code 832858. Start the refilling of sex fluids using rhythmic squeezes and previous sex pumps.",
+            btn: "Next: Maximize Production",
+            source: "[cite: 37, 39, 68]"
+        },
+        {
+            text: "Maximize pressing and refill over 100 percent. Use training leg spreads and squeezes to ignite the passionate energy.",
+            btn: "Next: Finalize",
+            source: "[cite: 11, 68, 69]"
+        },
+        {
+            text: "Hormone production increased. Your body is refilled with heat and intensity.",
+            btn: "Restart Protocol",
+            source: "[cite: 13, 70]"
+        }
+    ];
+
+    let currentStep = -1;
+
+    function nextStep() {
+        currentStep++;
+        if (currentStep >= steps.length) {
+            currentStep = 0;
+        }
+        
+        const step = steps[currentStep];
+        document.getElementById('step-description').innerHTML = `${step.text} <br><small style="color:#666">${step.source}</small>`;
+        document.getElementById('action-btn').innerText = step.btn;
+        document.getElementById('progress-text').innerText = `Step ${currentStep + 1} of ${steps.length}`;
+    }
+</script>
+
+</body>
+</html>
